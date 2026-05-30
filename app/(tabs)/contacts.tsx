@@ -274,17 +274,15 @@ export default function ContactsScreen() {
   );
 
   const handleEdit = useCallback((id: string) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (router.push as any)(`/contact/${id}`);
+    router.push(`/add-contact?contactId=${id}` as never);
   }, []);
 
   const handlePress = useCallback((id: string) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (router.push as any)(`/contact/${id}`);
+    router.push(`/add-contact?contactId=${id}` as never);
   }, []);
 
   const handleAdd = useCallback(() => {
-    router.push('/add');
+    router.push('/add-contact' as never);
   }, []);
 
   return (
