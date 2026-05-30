@@ -20,6 +20,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as Contacts from 'expo-contacts';
 import * as Notifications from 'expo-notifications';
 import * as Crypto from 'expo-crypto';
+import * as Haptics from 'expo-haptics';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BorderRadius, Colors, FontFamily, Spacing } from '../constants/theme';
 import { getContactById, saveContact } from '../store/contactsStore';
@@ -420,6 +421,7 @@ export default function AddContactScreen() {
       Alert.alert('Champ requis', 'Le prénom est obligatoire.');
       return;
     }
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setSaving(true);
     try {
       const now = new Date().toISOString();

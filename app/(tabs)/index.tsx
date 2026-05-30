@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Animated,
   ScrollView,
   StyleSheet,
   Text,
@@ -77,6 +78,61 @@ const STATUS_ICON: Record<InteractionLog['status'], string> = {
   missed: '❌',
   postponed: '⏩',
 };
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+function Skeleton({ style }: { style: object }) {
+  const opacity = useRef(new Animated.Value(0.4)).current;
+  useEffect(() => {
+    const anim = Animated.loop(
+      Animated.sequence([
+        Animated.timing(opacity, { toValue: 0.9, duration: 750, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0.4, duration: 750, useNativeDriver: true }),
+      ])
+    );
+    anim.start();
+    return () => anim.stop();
+  }, [opacity]);
+  return <Animated.View style={[{ backgroundColor: Colors.surface }, style, { opacity }]} />;
+}
+
+function ReminderCardSkeleton() {
+  return (
+    <View style={skeletonStyles.card}>
+      <View style={skeletonStyles.header}>
+        <Skeleton style={skeletonStyles.avatar} />
+        <View style={{ flex: 1, gap: 8 }}>
+          <Skeleton style={skeletonStyles.lineLg} />
+          <Skeleton style={skeletonStyles.lineSm} />
+        </View>
+      </View>
+      <Skeleton style={skeletonStyles.lineFull} />
+      <Skeleton style={[skeletonStyles.lineFull, { marginTop: 4 }]} />
+      <Skeleton style={skeletonStyles.btn} />
+    </View>
+  );
+}
+
+const skeletonStyles = StyleSheet.create({
+  card: {
+    backgroundColor: Colors.white,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    gap: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  avatar: { width: 52, height: 52, borderRadius: 26 },
+  lineLg: { height: 14, borderRadius: 7, width: '55%' },
+  lineSm: { height: 11, borderRadius: 6, width: '38%' },
+  lineFull: { height: 11, borderRadius: 6, width: '100%' },
+  btn: { height: 36, borderRadius: 8, width: '100%', marginTop: 4 },
+});
 
 // ─── sub-components ───────────────────────────────────────────────────────────
 
@@ -177,6 +233,7 @@ export default function HomeScreen() {
   const [contactMap, setContactMap] = useState<Record<string, Contact>>({});
   const [sheetVisible, setSheetVisible] = useState(false);
   const [sheetContact, setSheetContact] = useState<Contact | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const load = useCallback(async () => {
     const [contacts, logs] = await Promise.all([getAllContacts(), getAllLogs()]);
@@ -201,6 +258,7 @@ export default function HomeScreen() {
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         .slice(0, 5)
     );
+    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -225,7 +283,12 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Prochains rappels</Text>
 
-          {upcoming.length === 0 ? (
+          {isLoading ? (
+            <>
+              <ReminderCardSkeleton />
+              <ReminderCardSkeleton />
+            </>
+          ) : upcoming.length === 0 ? (
             <View style={styles.emptyState}>
               <Ionicons name="calendar-outline" size={52} color={Colors.primary} />
               <Text style={styles.emptyTitle}>Aucun rappel configuré</Text>

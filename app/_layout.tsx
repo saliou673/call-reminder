@@ -7,12 +7,15 @@ import {
 import { Stack, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { seedIfFirstLaunch } from '../utils/seedData';
 import { requestPermissions, rescheduleAllNotifications } from '../utils/notifications';
 
 SplashScreen.preventAutoHideAsync();
+
+const ONBOARDING_KEY = '@callremind/onboarding';
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -42,9 +45,19 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (loaded || error) {
-      SplashScreen.hideAsync();
+    if (!loaded && !error) return;
+
+    async function init() {
+      const done = await AsyncStorage.getItem(ONBOARDING_KEY);
+      if (!done) {
+        await SplashScreen.hideAsync();
+        router.replace('/onboarding');
+      } else {
+        await SplashScreen.hideAsync();
+      }
     }
+
+    init();
   }, [loaded, error]);
 
   if (!loaded && !error) {
@@ -55,6 +68,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="onboarding" />
         <Stack.Screen name="add-contact" />
         <Stack.Screen name="contact/[id]" />
       </Stack>

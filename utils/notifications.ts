@@ -1,7 +1,8 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
-import { Contact, Reminder, ChannelType } from '../types';
+import { Contact, Reminder, ChannelType, AppSettings } from '../types';
 import { getAllContacts } from '../store/contactsStore';
+import { getSettings } from '../store/settingsStore';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -25,6 +26,15 @@ export async function requestPermissions(): Promise<boolean> {
   return status === 'granted';
 }
 
+export function isInSilenceRange(hour: number, settings: AppSettings): boolean {
+  const { silenceStart, silenceEnd } = settings;
+  if (silenceStart <= silenceEnd) {
+    return hour >= silenceStart && hour < silenceEnd;
+  }
+  // Overnight range (e.g., 22h–08h)
+  return hour >= silenceStart || hour < silenceEnd;
+}
+
 export async function scheduleReminderNotification(
   contact: Contact,
   reminder: Reminder
@@ -36,6 +46,32 @@ export async function scheduleReminderNotification(
     contact.channels.find((c) => c.isActive);
 
   const preferredChannelType: ChannelType = channel?.type ?? 'phone';
+  const settings = await getSettings();
+
+  // If the notification time falls within the silence range, delay to silenceEnd
+  const { hour } = reminder.recurrence.time;
+  if (isInSilenceRange(hour, settings)) {
+    const fireAt = new Date();
+    fireAt.setHours(settings.silenceEnd, 0, 0, 0);
+    if (fireAt.getTime() <= Date.now()) {
+      fireAt.setDate(fireAt.getDate() + 1);
+    }
+    await Notifications.scheduleNotificationAsync({
+      identifier: `${reminder.id}_delay`,
+      content: {
+        title: 'CallRemind',
+        body: `Tu dois appeler ${contact.firstName} ${contact.lastName}`,
+        data: { contactId: contact.id, preferredChannelType },
+        sound: 'default',
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: fireAt,
+      } as Notifications.NotificationTriggerInput,
+    });
+    return;
+  }
+
   const trigger = buildTrigger(reminder);
   if (!trigger) return;
 
@@ -57,7 +93,7 @@ function buildTrigger(reminder: Reminder): Notifications.NotificationTriggerInpu
 
   switch (recurrence.type) {
     case 'weekly': {
-      const weekday = ((recurrence.daysOfWeek?.[0] ?? 0) % 7) + 1; // JS 0=Sun → expo 1=Sun
+      const weekday = ((recurrence.daysOfWeek?.[0] ?? 0) % 7) + 1;
       return { weekday, hour, minute, repeats: true } as Notifications.NotificationTriggerInput;
     }
     case 'interval':

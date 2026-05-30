@@ -11,7 +11,59 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+function Skeleton({ style }: { style: object }) {
+  const opacity = useRef(new Animated.Value(0.4)).current;
+  useEffect(() => {
+    const anim = Animated.loop(
+      Animated.sequence([
+        Animated.timing(opacity, { toValue: 0.9, duration: 750, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0.4, duration: 750, useNativeDriver: true }),
+      ])
+    );
+    anim.start();
+    return () => anim.stop();
+  }, [opacity]);
+  return <Animated.View style={[{ backgroundColor: '#F3ECD8' }, style, { opacity }]} />;
+}
+
+function ContactCardSkeleton() {
+  return (
+    <View style={skeletonStyles.card}>
+      <View style={skeletonStyles.row}>
+        <Skeleton style={skeletonStyles.avatar} />
+        <View style={{ flex: 1, gap: 10 }}>
+          <Skeleton style={skeletonStyles.name} />
+          <Skeleton style={skeletonStyles.tag} />
+          <Skeleton style={skeletonStyles.btn} />
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const skeletonStyles = StyleSheet.create({
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  row: { flexDirection: 'row', gap: 12 },
+  avatar: { width: 56, height: 56, borderRadius: 28 },
+  name: { height: 14, borderRadius: 7, width: '55%' },
+  tag: { height: 11, borderRadius: 6, width: '30%' },
+  btn: { height: 32, borderRadius: 8, width: '65%', marginTop: 2 },
+});
 import { router } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 import ChannelSelectorSheet from '../../components/ChannelSelectorSheet';
 import { BorderRadius, Colors, FontFamily, Spacing } from '../../constants/theme';
 import { deleteContact, getAllContacts } from '../../store/contactsStore';
@@ -254,10 +306,12 @@ export default function ContactsScreen() {
   const [selectedTag, setSelectedTag] = useState('Tous');
   const [sheetVisible, setSheetVisible] = useState(false);
   const [sheetContact, setSheetContact] = useState<Contact | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const loadContacts = useCallback(async () => {
     const data = await getAllContacts();
     setContacts(data);
+    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -280,6 +334,7 @@ export default function ContactsScreen() {
 
   const handleDelete = useCallback(
     async (id: string) => {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
       await deleteContact(id);
       loadContacts();
     },
@@ -351,12 +406,19 @@ export default function ContactsScreen() {
       </View>
 
       {/* Contact list */}
+      {isLoading ? (
+        <View style={styles.listContent}>
+          <ContactCardSkeleton />
+          <ContactCardSkeleton />
+          <ContactCardSkeleton />
+        </View>
+      ) : null}
       <FlatList
-        data={filtered}
+        data={isLoading ? [] : filtered}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={filtered.length === 0 ? styles.listEmpty : styles.listContent}
+        contentContainerStyle={filtered.length === 0 && !isLoading ? styles.listEmpty : styles.listContent}
         showsVerticalScrollIndicator={false}
-        ListEmptyComponent={<EmptyState onAdd={handleAdd} />}
+        ListEmptyComponent={isLoading ? null : <EmptyState onAdd={handleAdd} />}
         renderItem={({ item }) => (
           <SwipeableCard
             contact={item}

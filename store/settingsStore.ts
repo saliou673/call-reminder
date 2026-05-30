@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   renotifyAfterMinutes: 30,
   defaultChannelType: undefined,
   syncNativeContacts: false,
+  openCallDirectly: false,
 };
 
 export async function getSettings(): Promise<AppSettings> {
@@ -19,4 +20,14 @@ export async function getSettings(): Promise<AppSettings> {
 
 export async function saveSettings(settings: AppSettings): Promise<void> {
   await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+
+export async function deleteAllData(): Promise<void> {
+  await AsyncStorage.multiRemove([
+    SETTINGS_KEY,
+    '@callremind/contacts',
+    '@callremind/logs',
+    '@callremind/seeded',
+    '@callremind/onboarding',
+  ]);
 }

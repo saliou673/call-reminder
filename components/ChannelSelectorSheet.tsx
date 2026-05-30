@@ -11,6 +11,7 @@ import BottomSheet, {
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
 import * as Crypto from 'expo-crypto';
+import * as Haptics from 'expo-haptics';
 import { BorderRadius, Colors, FontFamily, Spacing } from '../constants/theme';
 import { saveLog } from '../store/contactsStore';
 import { Channel, ChannelType, Contact, InteractionLog } from '../types';
@@ -74,6 +75,7 @@ export default function ChannelSelectorSheet({ contact, isVisible, onClose }: Pr
   }, [onClose]);
 
   const handleChannelTap = useCallback((channel: Channel) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     const url = buildChannelURL(channel.type, channel.value);
     if (url) {
       Linking.openURL(url).catch(() => {});

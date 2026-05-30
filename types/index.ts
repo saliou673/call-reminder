@@ -61,4 +61,5 @@ export interface AppSettings {
   renotifyAfterMinutes: number;
   defaultChannelType?: ChannelType;
   syncNativeContacts: boolean;
+  openCallDirectly: boolean;
 }
