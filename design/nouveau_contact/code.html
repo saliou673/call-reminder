@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CallRemind - Création de Contact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#ffb95f",
+                    "secondary-fixed": "#ffdad6",
+                    "secondary-container": "#ff665c",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#855300",
+                    "inverse-primary": "#ffb95f",
+                    "surface-variant": "#e6e3d3",
+                    "on-surface-variant": "#534434",
+                    "on-tertiary-container": "#6a3700",
+                    "tertiary-fixed": "#ffdcc3",
+                    "on-tertiary-fixed": "#2f1500",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "on-secondary-fixed": "#410002",
+                    "tertiary": "#904d00",
+                    "surface-container-highest": "#e6e3d3",
+                    "secondary-fixed-dim": "#ffb4ac",
+                    "inverse-surface": "#323126",
+                    "tertiary-container": "#ff9837",
+                    "outline-variant": "#d8c3ad",
+                    "on-secondary-fixed-variant": "#8e1214",
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "background": "#fdf9e9",
+                    "inverse-on-surface": "#f5f1e1",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#690007",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#613b00",
+                    "outline": "#867461",
+                    "surface-container-high": "#ece8d9",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1c1c13",
+                    "surface-dim": "#dedacb",
+                    "on-primary-fixed": "#2a1700",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#f59e0b",
+                    "on-primary-fixed-variant": "#653e00",
+                    "surface-bright": "#fdf9e9",
+                    "primary": "#855300",
+                    "surface-container-low": "#f8f4e4",
+                    "on-surface": "#1c1c13",
+                    "on-error": "#ffffff",
+                    "surface": "#fdf9e9",
+                    "secondary": "#b02d29",
+                    "primary-fixed": "#ffddb8",
+                    "surface-container": "#f2eede"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "stack-md": "16px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "title-lg": ["DM Sans"],
+                    "display-lg": ["Playfair Display"],
+                    "body-sm": ["DM Sans"],
+                    "body-lg": ["DM Sans"],
+                    "label-md": ["DM Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .chip-active { @apply bg-tertiary-container text-on-tertiary-container border-tertiary-container; }
+        .toggle-active { @apply bg-primary; }
+        .toggle-dot-active { @apply translate-x-5; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-50 bg-background dark:bg-background fixed top-0 left-0">
+<div class="flex items-center gap-3">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Nouveau Contact</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile max-w-md mx-auto space-y-stack-lg">
+<!-- Bloc Identité -->
+<section class="flex flex-col items-center gap-stack-md pt-4">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full bg-surface-container-high border-2 border-[#FDE68A] flex items-center justify-center overflow-hidden shadow-sm">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant opacity-40">person</span>
+</div>
+<button class="absolute bottom-1 right-1 bg-primary text-on-primary p-2 rounded-full shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<div class="w-full space-y-stack-sm">
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant ml-2">Prénom</label>
+<input class="bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-container font-body-lg text-on-surface" placeholder="ex: Jean" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant ml-2">Nom</label>
+<input class="bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-container font-body-lg text-on-surface" placeholder="ex: Dupont" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Bouton Importer -->
+<button class="w-full flex items-center justify-center gap-3 bg-surface-container-high text-primary font-title-lg text-title-lg py-4 rounded-xl border border-[#FDE68A] hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined">contact_page</span>
+            Importer depuis mes contacts
+        </button>
+<!-- Chips de relation -->
+<section class="space-y-stack-sm">
+<h2 class="font-title-lg text-title-lg text-on-surface ml-1">Relation</h2>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-label-md text-on-surface-variant bg-surface transition-all active:scale-95" onclick="toggleChip(this)">Famille</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-label-md text-on-surface-variant bg-surface transition-all active:scale-95" onclick="toggleChip(this)">Ami</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-label-md text-on-surface-variant bg-surface transition-all active:scale-95" onclick="toggleChip(this)">Collègue</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-label-md text-on-surface-variant bg-surface transition-all active:scale-95" onclick="toggleChip(this)">Autre</button>
+</div>
+</section>
+<!-- Notes libres -->
+<section class="space-y-stack-sm">
+<h2 class="font-title-lg text-title-lg text-on-surface ml-1">Notes</h2>
+<textarea class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-container font-body-lg text-on-surface resize-none" placeholder="Maman de Julie, aime parler de jardinage..." rows="3"></textarea>
+</section>
+<!-- Bloc Canaux -->
+<section class="space-y-stack-md bg-white p-5 rounded-2xl border border-[#FDE68A] shadow-sm">
+<h2 class="font-title-lg text-title-lg text-on-surface">Canaux de communication</h2>
+<div class="space-y-4">
+<!-- Canal Item -->
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="font-body-lg font-semibold text-on-surface">Téléphone</p>
+<p class="font-label-md text-label-md text-on-surface-variant">+33 6 12 34 56 78</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-primary text-label-md font-bold uppercase tracking-wider px-2 py-1">Tester</button>
+<div class="w-11 h-6 flex items-center bg-surface-container-highest rounded-full p-1 cursor-pointer transition-colors duration-200" onclick="toggleSwitch(this)">
+<div class="bg-white w-4 h-4 rounded-full shadow-sm transition-transform duration-200"></div>
+</div>
+</div>
+</div>
+<!-- WhatsApp -->
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#E7F7EF] flex items-center justify-center text-[#25D366]">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<div>
+<p class="font-body-lg font-semibold text-on-surface">WhatsApp</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Activé</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-primary text-label-md font-bold uppercase tracking-wider px-2 py-1">Tester</button>
+<div class="w-11 h-6 flex items-center bg-primary rounded-full p-1 cursor-pointer transition-colors duration-200" onclick="toggleSwitch(this)">
+<div class="bg-white w-4 h-4 rounded-full shadow-sm translate-x-5 transition-transform duration-200"></div>
+</div>
+</div>
+</div>
+<!-- Messenger -->
+<div class="flex items-center justify-between group opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<div>
+<p class="font-body-lg font-semibold text-on-surface">Messenger</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Non configuré</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-11 h-6 flex items-center bg-surface-container-highest rounded-full p-1 cursor-pointer transition-colors duration-200" onclick="toggleSwitch(this)">
+<div class="bg-white w-4 h-4 rounded-full shadow-sm transition-transform duration-200"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bloc Rappels récurrents -->
+<section class="space-y-stack-md bg-white p-5 rounded-2xl border border-[#FDE68A] shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">event_repeat</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Rappels récurrents</h2>
+</div>
+<div class="space-y-6">
+<!-- Jours de la semaine -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Jours de rappel</label>
+<div class="flex justify-between">
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant font-label-md text-label-md transition-all" onclick="toggleDay(this)">L</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant font-label-md text-label-md transition-all" onclick="toggleDay(this)">M</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant font-label-md text-label-md transition-all bg-tertiary-container text-on-tertiary-container border-tertiary-container" onclick="toggleDay(this)">M</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant font-label-md text-label-md transition-all" onclick="toggleDay(this)">J</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant font-label-md text-label-md transition-all" onclick="toggleDay(this)">V</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant font-label-md text-label-md transition-all" onclick="toggleDay(this)">S</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant font-label-md text-label-md transition-all bg-tertiary-container text-on-tertiary-container border-tertiary-container" onclick="toggleDay(this)">D</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Time Picker -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Heure</label>
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-3 rounded-xl">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">schedule</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 font-body-lg text-on-surface w-full" type="time" value="18:30"/>
+</div>
+</div>
+<!-- Canal Préféré -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Canal préféré</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-container font-body-lg text-on-surface appearance-none">
+<option>WhatsApp</option>
+<option>Téléphone</option>
+<option>Telegram</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Action -->
+<div class="fixed bottom-0 left-0 w-full p-4 bg-background/80 backdrop-blur-lg border-t border-surface-variant/20 z-40">
+<button class="w-full bg-primary text-on-primary font-title-lg text-title-lg py-4 rounded-full shadow-lg active:scale-95 transition-transform">
+            Enregistrer le contact
+        </button>
+</div>
+<script>
+        function toggleChip(el) {
+            el.classList.toggle('bg-tertiary-container');
+            el.classList.toggle('text-on-tertiary-container');
+            el.classList.toggle('border-tertiary-container');
+        }
+
+        function toggleDay(el) {
+            el.classList.toggle('bg-tertiary-container');
+            el.classList.toggle('text-on-tertiary-container');
+            el.classList.toggle('border-tertiary-container');
+        }
+
+        function toggleSwitch(el) {
+            const dot = el.querySelector('div');
+            el.classList.toggle('bg-primary');
+            el.classList.toggle('bg-surface-container-highest');
+            dot.classList.toggle('translate-x-5');
+        }
+
+        // Atmospheric micro-interaction
+        document.querySelectorAll('input, textarea, select').forEach(element => {
+            element.addEventListener('focus', () => {
+                element.parentElement.classList.add('ring-2', 'ring-primary-container/30');
+            });
+            element.addEventListener('blur', () => {
+                element.parentElement.classList.remove('ring-2', 'ring-primary-container/30');
+            });
+        });
+    </script>
+</body></html>

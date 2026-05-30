@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CallRemind - Paramètres</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#ffb95f",
+                    "secondary-fixed": "#ffdad6",
+                    "secondary-container": "#ff665c",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#855300",
+                    "inverse-primary": "#ffb95f",
+                    "surface-variant": "#e6e3d3",
+                    "on-surface-variant": "#534434",
+                    "on-tertiary-container": "#6a3700",
+                    "tertiary-fixed": "#ffdcc3",
+                    "on-tertiary-fixed": "#2f1500",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "on-secondary-fixed": "#410002",
+                    "tertiary": "#904d00",
+                    "surface-container-highest": "#e6e3d3",
+                    "secondary-fixed-dim": "#ffb4ac",
+                    "inverse-surface": "#323126",
+                    "tertiary-container": "#ff9837",
+                    "outline-variant": "#d8c3ad",
+                    "on-secondary-fixed-variant": "#8e1214",
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "background": "#fdf9e9",
+                    "inverse-on-surface": "#f5f1e1",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#690007",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#613b00",
+                    "outline": "#867461",
+                    "surface-container-high": "#ece8d9",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1c1c13",
+                    "surface-dim": "#dedacb",
+                    "on-primary-fixed": "#2a1700",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#f59e0b",
+                    "on-primary-fixed-variant": "#653e00",
+                    "surface-bright": "#fdf9e9",
+                    "primary": "#855300",
+                    "surface-container-low": "#f8f4e4",
+                    "on-surface": "#1c1c13",
+                    "on-error": "#ffffff",
+                    "surface": "#fdf9e9",
+                    "secondary": "#b02d29",
+                    "primary-fixed": "#ffddb8",
+                    "surface-container": "#f2eede"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "stack-md": "16px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "title-lg": ["DM Sans"],
+                    "display-lg": ["Playfair Display"],
+                    "body-sm": ["DM Sans"],
+                    "body-lg": ["DM Sans"],
+                    "label-md": ["DM Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom Toggle Switch Style */
+        .toggle-checkbox:checked {
+            @apply right-0 bg-primary;
+            right: 0;
+            background-color: #855300;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            @apply bg-primary-fixed;
+            background-color: #ffddb8;
+        }
+        .custom-shadow {
+            box-shadow: 0px 4px 20px rgba(133, 83, 0, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-background flex justify-between items-center px-margin-mobile h-16 w-full z-50 fixed top-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border-2 border-primary-fixed">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional yet warm portrait of a young woman with a friendly smile, styled in a minimalist digital art fashion. The background is a soft, cream-colored gradient consistent with a high-end UI design. The lighting is gentle and even, emphasizing a welcoming and personal connection, matching the warm amber and earth tones of the CallRemind brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQI3gLSZj35G-cF7Nzfsu6FD-NQ055kSQzJdJS3JFMt_xp2F3Kkns1hHbRCYm25ZfeTaaQ542T_EeRPjrvVdyZ5eBNwE6RnGaLFsjliWxwEtlgmgY6lxZM_hTCx3CpInRL_ARi9wCev8tqu1HDlRLDrjtojRdfghW37nZxDMjxgcF3X6l-QMNzoDoZ5WvKGIWz84wMzs74gjtkKfH0_Q2XtsOX8tcagGJIRJi5yQ6lNM_pzUaADbWUEpCyWcd2pc2YMte_LToW0sM"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">CallRemind</h1>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">notifications</button>
+</header>
+<main class="pt-20 px-margin-mobile space-y-stack-lg max-w-md mx-auto">
+<!-- Page Title -->
+<section>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-primary mb-2">Réglages</h2>
+<p class="font-body-sm text-on-surface-variant">Personnalisez votre expérience pour des relations plus humaines.</p>
+</section>
+<!-- Section: Plage horaire -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+<h3 class="font-title-lg text-title-lg">Plage horaire</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 custom-shadow space-y-4">
+<p class="font-body-sm text-on-surface-variant">Ne pas envoyer de notifications entre :</p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1 space-y-1">
+<label class="font-label-md text-on-surface-variant block">Début</label>
+<input class="w-full bg-surface-container border-none rounded-lg font-body-lg text-primary focus:ring-2 focus:ring-primary-fixed-dim" type="time" value="22:00"/>
+</div>
+<div class="flex-1 space-y-1">
+<label class="font-label-md text-on-surface-variant block">Fin</label>
+<input class="w-full bg-surface-container border-none rounded-lg font-body-lg text-primary focus:ring-2 focus:ring-primary-fixed-dim" type="time" value="08:00"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Rappels manqués -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">history</span>
+<h3 class="font-title-lg text-title-lg">Rappels manqués</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 custom-shadow">
+<p class="font-body-sm text-on-surface-variant mb-4">Délai de re-notification automatique :</p>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-on-surface-variant hover:bg-surface-variant/50 transition-colors">5 min</button>
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md shadow-sm">15 min</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-on-surface-variant hover:bg-surface-variant/50 transition-colors">30 min</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-on-surface-variant hover:bg-surface-variant/50 transition-colors">1 h</button>
+</div>
+</div>
+</section>
+<!-- Section: Préférences -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<h3 class="font-title-lg text-title-lg">Préférences</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 custom-shadow space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-body-lg text-on-surface">Canal par défaut</span>
+<select class="bg-surface-container border-none rounded-lg font-body-lg text-primary focus:ring-2 focus:ring-primary-fixed-dim py-1 pl-3 pr-8">
+<option>Appel vocal</option>
+<option>WhatsApp</option>
+<option>SMS</option>
+<option>E-mail</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Section: Données -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">database</span>
+<h3 class="font-title-lg text-title-lg">Données</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 custom-shadow space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-body-lg text-on-surface block">Synchro contacts natifs</span>
+<span class="font-label-md text-on-surface-variant">Mise à jour automatique</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Section: Permissions -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+<h3 class="font-title-lg text-title-lg">Permissions</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden custom-shadow">
+<div class="divide-y divide-outline-variant/20">
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">contacts</span>
+<span class="font-body-lg">Contacts</span>
+</div>
+<span class="material-symbols-outlined text-primary-container">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<span class="font-body-lg">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-primary-container">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="font-body-lg">Téléphone</span>
+</div>
+<span class="material-symbols-outlined text-primary-container">check_circle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Info -->
+<footer class="text-center py-8">
+<p class="font-label-md text-on-surface-variant">Version 1.2.4 • CallRemind © 2024</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low shadow-[0px_-4px_20px_rgba(176,45,41,0.05)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Accueil</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Contacts</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-tertiary-container text-on-tertiary-container rounded-full px-5 py-1 active:scale-90 transition-all duration-150">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Réglages</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for the delay buttons
+        const delayButtons = document.querySelectorAll('button.font-label-md.text-on-surface-variant');
+        const activeClass = ['bg-primary', 'text-on-primary', 'shadow-sm'];
+        const inactiveClass = ['border', 'border-outline-variant', 'text-on-surface-variant'];
+
+        delayButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Simplified active state toggle
+                document.querySelectorAll('.bg-primary.text-on-primary').forEach(el => {
+                    el.classList.remove(...activeClass);
+                    el.classList.add(...inactiveClass);
+                });
+                btn.classList.remove(...inactiveClass);
+                btn.classList.add(...activeClass);
+            });
+        });
+    </script>
+</body></html>
