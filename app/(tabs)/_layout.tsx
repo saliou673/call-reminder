@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { TouchableOpacity, View } from 'react-native';
 
 import { Colors, FontFamily } from '../../constants/theme';
 
@@ -13,34 +12,6 @@ function tabBarIcon(name: IconName, focused: boolean) {
       size={24}
       color={focused ? Colors.primary : Colors.textSecondary}
     />
-  );
-}
-
-function AddButton({ onPress }: { onPress?: () => void }) {
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      activeOpacity={0.85}
-      style={{ top: -18, alignItems: 'center', justifyContent: 'center' }}
-    >
-      <View
-        style={{
-          width: 56,
-          height: 56,
-          borderRadius: 28,
-          backgroundColor: Colors.primary,
-          alignItems: 'center',
-          justifyContent: 'center',
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 4 },
-          shadowOpacity: 0.25,
-          shadowRadius: 6,
-          elevation: 8,
-        }}
-      >
-        <Ionicons name="add" size={32} color={Colors.white} />
-      </View>
-    </TouchableOpacity>
   );
 }
 
@@ -86,10 +57,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="add"
-        options={{
-          title: '',
-          tabBarButton: (props) => <AddButton onPress={props.onPress ?? undefined} />,
-        }}
+        options={{ href: null }}
       />
       <Tabs.Screen
         name="settings"
