@@ -125,6 +125,7 @@ async function scheduleContactReminders(contact: Contact): Promise<void> {
   const content = {
     title: `📞 Appelle ${contact.firstName} !`,
     body: contact.note || 'Il est temps de prendre des nouvelles.',
+    data: { contactId: contact.id },
   };
 
   for (const reminder of contact.reminders) {

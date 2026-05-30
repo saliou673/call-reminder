@@ -32,12 +32,12 @@ export default function RootLayout() {
     requestPermissions();
     rescheduleAllNotifications();
 
+    // Foreground / background tap
     const sub = Notifications.addNotificationResponseReceivedListener((response) => {
-      const data = response.notification.request.content.data as {
-        contactId?: string;
-      };
-      if (data?.contactId) {
-        router.push(`/contact/${data.contactId}` as never);
+      const contactId = (response.notification.request.content.data as Record<string, unknown>)
+        ?.contactId as string | undefined;
+      if (contactId) {
+        router.push(`/contact/${contactId}` as never);
       }
     });
 
@@ -52,8 +52,19 @@ export default function RootLayout() {
       if (!done) {
         await SplashScreen.hideAsync();
         router.replace('/onboarding');
-      } else {
-        await SplashScreen.hideAsync();
+        return;
+      }
+
+      await SplashScreen.hideAsync();
+
+      // Cold-start tap: app was fully closed when the user tapped the notification
+      const lastResponse = await Notifications.getLastNotificationResponseAsync();
+      if (lastResponse) {
+        const contactId = (lastResponse.notification.request.content.data as Record<string, unknown>)
+          ?.contactId as string | undefined;
+        if (contactId) {
+          router.push(`/contact/${contactId}` as never);
+        }
       }
     }
 
