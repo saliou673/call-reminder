@@ -63,7 +63,11 @@ export default function ChannelSelectorSheet({ contact, isVisible, onClose }: Pr
   useEffect(() => {
     if (isVisible) {
       setPendingChannel(null);
-      sheetRef.current?.snapToIndex(0);
+      // Defer by one frame so the BottomSheet's internal animation is ready
+      const id = requestAnimationFrame(() => {
+        sheetRef.current?.snapToIndex(0);
+      });
+      return () => cancelAnimationFrame(id);
     } else {
       sheetRef.current?.close();
     }
@@ -112,15 +116,16 @@ export default function ChannelSelectorSheet({ contact, isVisible, onClose }: Pr
     [handleClose]
   );
 
-  if (!contact) return null;
-
+  // Compute channel data (safe when contact is null)
   const activeChannelMap: Partial<Record<ChannelType, Channel>> = {};
-  for (const ch of contact.channels) {
-    if (ch.isActive) activeChannelMap[ch.type] = ch;
+  if (contact) {
+    for (const ch of contact.channels) {
+      if (ch.isActive) activeChannelMap[ch.type] = ch;
+    }
   }
-
   const facetimeChannel = activeChannelMap['facetime'];
 
+  // Always render the BottomSheet so it's pre-initialized and ready to snap
   return (
     <BottomSheet
       ref={sheetRef}
@@ -128,117 +133,121 @@ export default function ChannelSelectorSheet({ contact, isVisible, onClose }: Pr
       snapPoints={snapPoints}
       enablePanDownToClose
       onClose={handleClose}
-      backdropComponent={renderBackdrop}
+      backdropComponent={contact ? renderBackdrop : undefined}
       handleIndicatorStyle={styles.handle}
       backgroundStyle={styles.background}
     >
       <BottomSheetScrollView contentContainerStyle={styles.content}>
-        {/* Title */}
-        <Text style={styles.title}>Contacter {contact.firstName}</Text>
-
-        {pendingChannel ? (
-          /* Confirmation row */
-          <View style={styles.confirmBox}>
-            <Text style={styles.confirmTitle}>
-              {CHANNEL_META[pendingChannel.type].emoji} {CHANNEL_META[pendingChannel.type].label} ouvert
-            </Text>
-            <Text style={styles.confirmSubtitle}>Comment s'est passé le contact ?</Text>
-            <View style={styles.confirmRow}>
-              <TouchableOpacity
-                style={[styles.confirmBtn, styles.confirmDone]}
-                onPress={() => handleLog('done')}
-                activeOpacity={0.8}
-              >
-                <Text style={styles.confirmBtnText}>✅ Fait</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.confirmBtn, styles.confirmMissed]}
-                onPress={() => handleLog('missed')}
-                activeOpacity={0.8}
-              >
-                <Text style={styles.confirmBtnText}>❌ Manqué</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.confirmBtn, styles.confirmPostponed]}
-                onPress={() => handleLog('postponed')}
-                activeOpacity={0.8}
-              >
-                <Text style={styles.confirmBtnText}>⏩ Reporter</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        ) : (
-          /* Channel grid */
+        {contact ? (
           <>
-            <View style={styles.grid}>
-              {GRID_CHANNELS.map((type) => {
-                const channel = activeChannelMap[type];
-                const configured = !!channel;
-                const meta = CHANNEL_META[type];
-                return (
+            {/* Title */}
+            <Text style={styles.title}>Contacter {contact.firstName}</Text>
+
+            {pendingChannel ? (
+              /* Confirmation row */
+              <View style={styles.confirmBox}>
+                <Text style={styles.confirmTitle}>
+                  {CHANNEL_META[pendingChannel.type].emoji} {CHANNEL_META[pendingChannel.type].label} ouvert
+                </Text>
+                <Text style={styles.confirmSubtitle}>Comment s'est passé le contact ?</Text>
+                <View style={styles.confirmRow}>
                   <TouchableOpacity
-                    key={type}
-                    style={[styles.tile, !configured && styles.tileDisabled]}
-                    onPress={() => configured && handleChannelTap(channel!)}
-                    activeOpacity={configured ? 0.75 : 1}
-                    disabled={!configured}
+                    style={[styles.confirmBtn, styles.confirmDone]}
+                    onPress={() => handleLog('done')}
+                    activeOpacity={0.8}
                   >
-                    <View style={[styles.tileIcon, { backgroundColor: configured ? meta.iconBg : '#F5F5F5' }]}>
-                      <Text style={styles.tileEmoji}>{meta.emoji}</Text>
-                    </View>
-                    <Text style={[styles.tileLabel, !configured && styles.tileLabelDisabled]}>
-                      {meta.label}
-                    </Text>
-                    {channel?.value ? (
-                      <Text style={styles.tileValue} numberOfLines={1}>{channel.value}</Text>
-                    ) : null}
-                    <View style={[styles.tileBadge, configured ? styles.tileBadgeActive : styles.tileBadgeInactive]}>
-                      <Text style={[styles.tileBadgeText, configured ? styles.tileBadgeTextActive : styles.tileBadgeTextInactive]}>
-                        {configured ? 'Configuré' : 'Non configuré'}
-                      </Text>
-                    </View>
+                    <Text style={styles.confirmBtnText}>✅ Fait</Text>
                   </TouchableOpacity>
-                );
-              })}
-            </View>
+                  <TouchableOpacity
+                    style={[styles.confirmBtn, styles.confirmMissed]}
+                    onPress={() => handleLog('missed')}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.confirmBtnText}>❌ Manqué</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.confirmBtn, styles.confirmPostponed]}
+                    onPress={() => handleLog('postponed')}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.confirmBtnText}>⏩ Reporter</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            ) : (
+              /* Channel grid */
+              <>
+                <View style={styles.grid}>
+                  {GRID_CHANNELS.map((type) => {
+                    const channel = activeChannelMap[type];
+                    const configured = !!channel;
+                    const meta = CHANNEL_META[type];
+                    return (
+                      <TouchableOpacity
+                        key={type}
+                        style={[styles.tile, !configured && styles.tileDisabled]}
+                        onPress={() => configured && handleChannelTap(channel!)}
+                        activeOpacity={configured ? 0.75 : 1}
+                        disabled={!configured}
+                      >
+                        <View style={[styles.tileIcon, { backgroundColor: configured ? meta.iconBg : '#F5F5F5' }]}>
+                          <Text style={styles.tileEmoji}>{meta.emoji}</Text>
+                        </View>
+                        <Text style={[styles.tileLabel, !configured && styles.tileLabelDisabled]}>
+                          {meta.label}
+                        </Text>
+                        {channel?.value ? (
+                          <Text style={styles.tileValue} numberOfLines={1}>{channel.value}</Text>
+                        ) : null}
+                        <View style={[styles.tileBadge, configured ? styles.tileBadgeActive : styles.tileBadgeInactive]}>
+                          <Text style={[styles.tileBadgeText, configured ? styles.tileBadgeTextActive : styles.tileBadgeTextInactive]}>
+                            {configured ? 'Configuré' : 'Non configuré'}
+                          </Text>
+                        </View>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
 
-            {/* FaceTime full-width */}
-            {(() => {
-              const configured = !!facetimeChannel;
-              const meta = CHANNEL_META['facetime'];
-              return (
-                <TouchableOpacity
-                  style={[styles.wideTile, !configured && styles.tileDisabled]}
-                  onPress={() => configured && handleChannelTap(facetimeChannel!)}
-                  activeOpacity={configured ? 0.75 : 1}
-                  disabled={!configured}
-                >
-                  <View style={[styles.tileIcon, { backgroundColor: configured ? meta.iconBg : '#F5F5F5' }]}>
-                    <Text style={styles.tileEmoji}>{meta.emoji}</Text>
-                  </View>
-                  <View style={styles.wideTileBody}>
-                    <Text style={[styles.tileLabel, !configured && styles.tileLabelDisabled]}>
-                      {meta.label}
-                    </Text>
-                    <Text style={styles.tileValue}>
-                      {configured ? facetimeChannel!.value : 'Non configuré'}
-                    </Text>
-                  </View>
-                  <View style={[styles.tileBadge, configured ? styles.tileBadgeActive : styles.tileBadgeInactive]}>
-                    <Text style={[styles.tileBadgeText, configured ? styles.tileBadgeTextActive : styles.tileBadgeTextInactive]}>
-                      {configured ? 'Configuré' : 'Non configuré'}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              );
-            })()}
+                {/* FaceTime full-width */}
+                {(() => {
+                  const configured = !!facetimeChannel;
+                  const meta = CHANNEL_META['facetime'];
+                  return (
+                    <TouchableOpacity
+                      style={[styles.wideTile, !configured && styles.tileDisabled]}
+                      onPress={() => configured && handleChannelTap(facetimeChannel!)}
+                      activeOpacity={configured ? 0.75 : 1}
+                      disabled={!configured}
+                    >
+                      <View style={[styles.tileIcon, { backgroundColor: configured ? meta.iconBg : '#F5F5F5' }]}>
+                        <Text style={styles.tileEmoji}>{meta.emoji}</Text>
+                      </View>
+                      <View style={styles.wideTileBody}>
+                        <Text style={[styles.tileLabel, !configured && styles.tileLabelDisabled]}>
+                          {meta.label}
+                        </Text>
+                        <Text style={styles.tileValue}>
+                          {configured ? facetimeChannel!.value : 'Non configuré'}
+                        </Text>
+                      </View>
+                      <View style={[styles.tileBadge, configured ? styles.tileBadgeActive : styles.tileBadgeInactive]}>
+                        <Text style={[styles.tileBadgeText, configured ? styles.tileBadgeTextActive : styles.tileBadgeTextInactive]}>
+                          {configured ? 'Configuré' : 'Non configuré'}
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })()}
+              </>
+            )}
+
+            {/* Close button */}
+            <TouchableOpacity style={styles.closeBtn} onPress={handleClose} activeOpacity={0.8}>
+              <Text style={styles.closeBtnText}>Fermer</Text>
+            </TouchableOpacity>
           </>
-        )}
-
-        {/* Close button */}
-        <TouchableOpacity style={styles.closeBtn} onPress={handleClose} activeOpacity={0.8}>
-          <Text style={styles.closeBtnText}>Fermer</Text>
-        </TouchableOpacity>
+        ) : null}
       </BottomSheetScrollView>
     </BottomSheet>
   );

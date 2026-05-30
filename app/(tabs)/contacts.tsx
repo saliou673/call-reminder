@@ -11,8 +11,33 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { router } from 'expo-router';
+import * as Haptics from 'expo-haptics';
+import ChannelSelectorSheet from '../../components/ChannelSelectorSheet';
+import { BorderRadius, Colors, FontFamily, Spacing } from '../../constants/theme';
+import { deleteContact, getAllContacts } from '../../store/contactsStore';
+import { Channel, ChannelType, Contact, Reminder } from '../../types';
 
 // ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+const skeletonStyles = StyleSheet.create({
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  row: { flexDirection: 'row', gap: 12 },
+  avatar: { width: 56, height: 56, borderRadius: 28 },
+  name: { height: 14, borderRadius: 7, width: '55%' },
+  tag: { height: 11, borderRadius: 6, width: '30%' },
+  btn: { height: 32, borderRadius: 8, width: '65%', marginTop: 2 },
+});
 
 function Skeleton({ style }: { style: object }) {
   const opacity = useRef(new Animated.Value(0.4)).current;
@@ -43,31 +68,6 @@ function ContactCardSkeleton() {
     </View>
   );
 }
-
-const skeletonStyles = StyleSheet.create({
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 10,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 4,
-    elevation: 1,
-  },
-  row: { flexDirection: 'row', gap: 12 },
-  avatar: { width: 56, height: 56, borderRadius: 28 },
-  name: { height: 14, borderRadius: 7, width: '55%' },
-  tag: { height: 11, borderRadius: 6, width: '30%' },
-  btn: { height: 32, borderRadius: 8, width: '65%', marginTop: 2 },
-});
-import { router } from 'expo-router';
-import * as Haptics from 'expo-haptics';
-import ChannelSelectorSheet from '../../components/ChannelSelectorSheet';
-import { BorderRadius, Colors, FontFamily, Spacing } from '../../constants/theme';
-import { deleteContact, getAllContacts } from '../../store/contactsStore';
-import { Channel, ChannelType, Contact, Reminder } from '../../types';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
