@@ -7,6 +7,7 @@ import {
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { seedIfFirstLaunch } from '../utils/seedData';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -16,6 +17,10 @@ export default function RootLayout() {
     DMSans_500Medium,
     DMSans_700Bold,
   });
+
+  useEffect(() => {
+    seedIfFirstLaunch();
+  }, []);
 
   useEffect(() => {
     if (loaded || error) {
