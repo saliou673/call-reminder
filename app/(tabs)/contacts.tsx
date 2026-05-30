@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import ChannelSelectorSheet from '../../components/ChannelSelectorSheet';
 import { BorderRadius, Colors, FontFamily, Spacing } from '../../constants/theme';
@@ -314,9 +314,7 @@ export default function ContactsScreen() {
     setIsLoading(false);
   }, []);
 
-  useEffect(() => {
-    loadContacts();
-  }, [loadContacts]);
+  useFocusEffect(useCallback(() => { loadContacts(); }, [loadContacts]));
 
   const filtered = useMemo(() => {
     return contacts.filter((c) => {

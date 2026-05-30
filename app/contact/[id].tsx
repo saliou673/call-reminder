@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   Alert,
   Image,
@@ -12,7 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as Crypto from 'expo-crypto';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BorderRadius, Colors, FontFamily, Spacing } from '../../constants/theme';
@@ -141,18 +141,20 @@ export default function ContactProfileScreen() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [showPostpone, setShowPostpone] = useState(false);
 
-  useEffect(() => {
-    if (!id) return;
-    Promise.all([getContactById(id), getAllLogs()]).then(([c, all]) => {
-      setContact(c);
-      setLogs(
-        all
-          .filter(l => l.contactId === id)
-          .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
-      );
-      setLoading(false);
-    });
-  }, [id]);
+  useFocusEffect(
+    useCallback(() => {
+      if (!id) return;
+      Promise.all([getContactById(id), getAllLogs()]).then(([c, all]) => {
+        setContact(c);
+        setLogs(
+          all
+            .filter(l => l.contactId === id)
+            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+        );
+        setLoading(false);
+      });
+    }, [id]),
+  );
 
   const onChannelTap = useCallback((ch: Channel) => {
     if (!ch.value.trim()) return;
