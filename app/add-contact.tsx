@@ -16,6 +16,7 @@ import {
   View,
 } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import WheelPicker from '../components/WheelPicker';
 import * as ImagePicker from 'expo-image-picker';
 import * as Contacts from 'expo-contacts';
 import * as Notifications from 'expo-notifications';
@@ -31,8 +32,7 @@ import { Channel, ChannelType, Contact, RecurrenceRule, Reminder } from '../type
 const RELATION_TAGS = ['Famille', 'Ami', 'Collègue', 'Autre'];
 const DAY_LABELS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 const HOURS_LIST = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
-const MINUTES_LIST = ['00', '15', '30', '45'];
-const MINUTE_VALUES = [0, 15, 30, 45];
+const MINUTES_LIST = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
 const RECURRENCE_TABS: Array<{ key: RecurrenceRule['type']; label: string }> = [
   { key: 'weekly', label: 'Hebdo' },
   { key: 'interval', label: 'Intervalle' },
@@ -177,85 +177,6 @@ async function scheduleContactReminders(contact: Contact): Promise<void> {
   }
 }
 
-// ─── ScrollPicker ─────────────────────────────────────────────────────────────
-
-const ITEM_H = 44;
-
-function ScrollPicker({
-  items,
-  selectedIndex,
-  onSelect,
-  width = 80,
-}: {
-  items: string[];
-  selectedIndex: number;
-  onSelect: (index: number) => void;
-  width?: number;
-}) {
-  const ref = useRef<ScrollView>(null);
-
-  useEffect(() => {
-    const t = setTimeout(
-      () => ref.current?.scrollTo({ y: selectedIndex * ITEM_H, animated: false }),
-      100,
-    );
-    return () => clearTimeout(t);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return (
-    <View style={[pickerS.wrap, { width }]}>
-      <View style={pickerS.highlight} pointerEvents="none" />
-      <ScrollView
-        ref={ref}
-        showsVerticalScrollIndicator={false}
-        snapToInterval={ITEM_H}
-        decelerationRate="fast"
-        onMomentumScrollEnd={(e) => {
-          const idx = Math.round(e.nativeEvent.contentOffset.y / ITEM_H);
-          onSelect(Math.max(0, Math.min(items.length - 1, idx)));
-        }}
-        contentContainerStyle={{ paddingVertical: ITEM_H }}
-      >
-        {items.map((item, i) => (
-          <View key={i} style={pickerS.item}>
-            <Text style={pickerS.itemText}>{item}</Text>
-          </View>
-        ))}
-      </ScrollView>
-    </View>
-  );
-}
-
-const pickerS = StyleSheet.create({
-  wrap: {
-    height: ITEM_H * 3,
-    overflow: 'hidden',
-    borderRadius: BorderRadius.md,
-    backgroundColor: Colors.surface,
-  },
-  highlight: {
-    position: 'absolute',
-    top: ITEM_H,
-    left: 0,
-    right: 0,
-    height: ITEM_H,
-    borderTopWidth: 1.5,
-    borderBottomWidth: 1.5,
-    borderColor: Colors.primary,
-    zIndex: 1,
-  },
-  item: {
-    height: ITEM_H,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  itemText: {
-    fontFamily: FontFamily.medium,
-    fontSize: 20,
-    color: Colors.text,
-  },
-});
 
 // ─── Section Header ───────────────────────────────────────────────────────────
 
@@ -478,8 +399,7 @@ export default function AddContactScreen() {
   // ── Derived ───────────────────────────────────────────────────────────────
 
   const configuredChannels = channels.filter((ch) => ch.value.trim() !== '');
-  const minuteIndex = MINUTE_VALUES.indexOf(minute);
-  const safeMinuteIndex = minuteIndex >= 0 ? minuteIndex : 0;
+  const safeMinuteIndex = Math.max(0, Math.min(59, minute));
   const filteredNative = nativeContacts.filter((c) =>
     c.name?.toLowerCase().includes(contactsSearch.toLowerCase()),
   );
@@ -758,17 +678,17 @@ export default function AddContactScreen() {
             <View style={styles.recBlock}>
               <Text style={styles.recLabel}>Heure</Text>
               <View style={styles.timeRow}>
-                <ScrollPicker
+                <WheelPicker
                   items={HOURS_LIST}
                   selectedIndex={hour}
                   onSelect={setHour}
                   width={80}
                 />
                 <Text style={styles.timeColon}>:</Text>
-                <ScrollPicker
+                <WheelPicker
                   items={MINUTES_LIST}
                   selectedIndex={safeMinuteIndex}
-                  onSelect={(idx) => setMinute(MINUTE_VALUES[idx])}
+                  onSelect={setMinute}
                   width={80}
                 />
               </View>
