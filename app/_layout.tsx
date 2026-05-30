@@ -36,6 +36,7 @@ export default function RootLayout() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="add-contact" />
+      <Stack.Screen name="contact/[id]" />
     </Stack>
   );
 }

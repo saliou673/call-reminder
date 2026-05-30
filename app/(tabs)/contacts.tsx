@@ -278,7 +278,7 @@ export default function ContactsScreen() {
   }, []);
 
   const handlePress = useCallback((id: string) => {
-    router.push(`/add-contact?contactId=${id}` as never);
+    router.push(`/contact/${id}` as never);
   }, []);
 
   const handleAdd = useCallback(() => {
