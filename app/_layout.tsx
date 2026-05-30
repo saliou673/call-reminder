@@ -4,10 +4,13 @@ import {
   DMSans_700Bold,
   useFonts,
 } from '@expo-google-fonts/dm-sans';
-import { Stack } from 'expo-router';
+import { Stack, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import * as Notifications from 'expo-notifications';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { seedIfFirstLaunch } from '../utils/seedData';
+import { requestPermissions, rescheduleAllNotifications } from '../utils/notifications';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -23,6 +26,22 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
+    requestPermissions();
+    rescheduleAllNotifications();
+
+    const sub = Notifications.addNotificationResponseReceivedListener((response) => {
+      const data = response.notification.request.content.data as {
+        contactId?: string;
+      };
+      if (data?.contactId) {
+        router.push(`/contact/${data.contactId}` as never);
+      }
+    });
+
+    return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
     if (loaded || error) {
       SplashScreen.hideAsync();
     }
@@ -33,10 +52,12 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="add-contact" />
-      <Stack.Screen name="contact/[id]" />
-    </Stack>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="add-contact" />
+        <Stack.Screen name="contact/[id]" />
+      </Stack>
+    </GestureHandlerRootView>
   );
 }

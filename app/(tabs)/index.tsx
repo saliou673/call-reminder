@@ -2,8 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Modal,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,6 +9,7 @@ import {
   View,
 } from 'react-native';
 
+import ChannelSelectorSheet from '../../components/ChannelSelectorSheet';
 import { BorderRadius, Colors, FontFamily, Spacing } from '../../constants/theme';
 import { getAllContacts, getAllLogs } from '../../store/contactsStore';
 import { ChannelType, Contact, InteractionLog, Reminder } from '../../types';
@@ -273,35 +272,11 @@ export default function HomeScreen() {
         <Ionicons name="add" size={30} color={Colors.white} />
       </TouchableOpacity>
 
-      {/* Channel selector placeholder */}
-      <Modal
-        visible={sheetVisible}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setSheetVisible(false)}
-      >
-        <Pressable style={styles.overlay} onPress={() => setSheetVisible(false)}>
-          <Pressable style={styles.sheet}>
-            <Text style={styles.sheetTitle}>
-              Contacter {sheetContact?.firstName}
-            </Text>
-            {sheetContact?.channels.filter((c) => c.isActive).map((ch) => (
-              <View key={ch.id} style={styles.sheetRow}>
-                <Ionicons name={CHANNEL_ICONS[ch.type]} size={20} color={Colors.primary} />
-                <Text style={styles.sheetRowLabel}>{CHANNEL_LABELS[ch.type]}</Text>
-                {ch.value ? <Text style={styles.sheetRowValue}>{ch.value}</Text> : null}
-              </View>
-            ))}
-            <TouchableOpacity
-              style={styles.sheetCloseBtn}
-              onPress={() => setSheetVisible(false)}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.sheetCloseBtnText}>Fermer</Text>
-            </TouchableOpacity>
-          </Pressable>
-        </Pressable>
-      </Modal>
+      <ChannelSelectorSheet
+        contact={sheetContact}
+        isVisible={sheetVisible}
+        onClose={() => setSheetVisible(false)}
+      />
     </View>
   );
 }
@@ -438,36 +413,4 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
 
-  // channel sheet
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    justifyContent: 'flex-end',
-  },
-  sheet: {
-    backgroundColor: Colors.white,
-    borderTopLeftRadius: BorderRadius.lg,
-    borderTopRightRadius: BorderRadius.lg,
-    padding: Spacing.xl,
-    paddingBottom: Spacing.xxxl,
-  },
-  sheetTitle: { fontFamily: FontFamily.bold, fontSize: 18, color: Colors.text, marginBottom: Spacing.lg },
-  sheetRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: Spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.surface,
-    gap: Spacing.md,
-  },
-  sheetRowLabel: { fontFamily: FontFamily.medium, fontSize: 15, color: Colors.text, flex: 1 },
-  sheetRowValue: { fontFamily: FontFamily.regular, fontSize: 13, color: Colors.textSecondary },
-  sheetCloseBtn: {
-    marginTop: Spacing.xl,
-    alignItems: 'center',
-    paddingVertical: Spacing.md,
-    backgroundColor: Colors.surface,
-    borderRadius: BorderRadius.sm,
-  },
-  sheetCloseBtnText: { fontFamily: FontFamily.bold, fontSize: 15, color: Colors.textSecondary },
 });

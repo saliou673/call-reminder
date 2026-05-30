@@ -39,7 +39,15 @@
     },
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#D97706",
+          "sounds": []
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

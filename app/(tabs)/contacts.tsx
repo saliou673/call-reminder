@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { router } from 'expo-router';
+import ChannelSelectorSheet from '../../components/ChannelSelectorSheet';
 import { BorderRadius, Colors, FontFamily, Spacing } from '../../constants/theme';
 import { deleteContact, getAllContacts } from '../../store/contactsStore';
 import { Channel, ChannelType, Contact, Reminder } from '../../types';
@@ -96,7 +97,7 @@ function Avatar({ contact }: { contact: Contact }) {
 
 // ─── Contact Card Content ─────────────────────────────────────────────────────
 
-function ContactCardContent({ contact }: { contact: Contact }) {
+function ContactCardContent({ contact, onContact }: { contact: Contact; onContact: () => void }) {
   const nextReminder = contact.reminders.find((r) => r.isActive);
   const { text: reminderText, isPast } = formatNextReminder(nextReminder);
   const sinceText = daysSince(contact.updatedAt);
@@ -131,6 +132,14 @@ function ContactCardContent({ contact }: { contact: Contact }) {
           <Text style={styles.sinceIcon}>🔁</Text>
           <Text style={styles.sinceText}>{sinceText}</Text>
         </View>
+
+        <TouchableOpacity
+          style={styles.contactBtn}
+          onPress={onContact}
+          activeOpacity={0.85}
+        >
+          <Text style={styles.contactBtnText}>Contacter</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -143,11 +152,13 @@ function SwipeableCard({
   onEdit,
   onDelete,
   onPress,
+  onContact,
 }: {
   contact: Contact;
   onEdit: () => void;
   onDelete: () => void;
   onPress: () => void;
+  onContact: () => void;
 }) {
   const translateX = useRef(new Animated.Value(0)).current;
   const isOpen = useRef(false);
@@ -210,7 +221,7 @@ function SwipeableCard({
           }}
         >
           <View style={styles.card}>
-            <ContactCardContent contact={contact} />
+            <ContactCardContent contact={contact} onContact={onContact} />
           </View>
         </Pressable>
       </Animated.View>
@@ -241,6 +252,8 @@ export default function ContactsScreen() {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [search, setSearch] = useState('');
   const [selectedTag, setSelectedTag] = useState('Tous');
+  const [sheetVisible, setSheetVisible] = useState(false);
+  const [sheetContact, setSheetContact] = useState<Contact | null>(null);
 
   const loadContacts = useCallback(async () => {
     const data = await getAllContacts();
@@ -283,6 +296,11 @@ export default function ContactsScreen() {
 
   const handleAdd = useCallback(() => {
     router.push('/add-contact' as never);
+  }, []);
+
+  const handleContact = useCallback((contact: Contact) => {
+    setSheetContact(contact);
+    setSheetVisible(true);
   }, []);
 
   return (
@@ -345,6 +363,7 @@ export default function ContactsScreen() {
             onEdit={() => handleEdit(item.id)}
             onDelete={() => handleDelete(item.id)}
             onPress={() => handlePress(item.id)}
+            onContact={() => handleContact(item)}
           />
         )}
       />
@@ -353,6 +372,12 @@ export default function ContactsScreen() {
       <TouchableOpacity style={styles.fab} onPress={handleAdd} activeOpacity={0.85}>
         <Text style={styles.fabIcon}>👤+</Text>
       </TouchableOpacity>
+
+      <ChannelSelectorSheet
+        contact={sheetContact}
+        isVisible={sheetVisible}
+        onClose={() => setSheetVisible(false)}
+      />
     </View>
   );
 }
@@ -599,6 +624,20 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: Colors.primary,
     letterSpacing: 0.5,
+  },
+
+  // Contact button
+  contactBtn: {
+    marginTop: Spacing.sm,
+    backgroundColor: Colors.secondary,
+    borderRadius: BorderRadius.sm,
+    paddingVertical: Spacing.sm,
+    alignItems: 'center',
+  },
+  contactBtnText: {
+    fontFamily: FontFamily.bold,
+    fontSize: 13,
+    color: Colors.white,
   },
 
   // Since
