@@ -11,6 +11,15 @@ A mobile app that reminds you to keep in touch with the people who matter. Set r
 - **Native contacts sync** — Link app contacts to your phone's address book
 - **Onboarding** — Guided setup on first launch
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/homepage.jpeg" width="22%" alt="Home" />
+  <img src="screenshots/contact-details.jpeg" width="22%" alt="Contact details" />
+  <img src="screenshots/new-contact.jpeg" width="22%" alt="New contact" />
+  <img src="screenshots/history.jpeg" width="22%" alt="History" />
+</p>
+
 ## Tech stack
 
 - [Expo](https://expo.dev) (SDK 54) with the new architecture enabled
